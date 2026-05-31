@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width: 350px;
+            height: 550px;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding:10px;
+            background:white;
+        }
+
+        .box{
+            height: 120px;
+            font-size: 40px;
+            display:flex;
+            justify-content:flex-end;
+            align-items:center;
+            padding-right:20px;
+            border-bottom:1px solid black;
+                background-color: #8080807d;
+        }
+
+        .button{
+            margin-top: 10px;
+        }
+
+        .row{
+            margin-top:15px;
+        }
+
+        button{
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 22px;
+            margin-left: 14px;
+            cursor:pointer;
+            border:none;
+        }
+
+        .top{
+            background-color: rgb(200, 196, 196);
+        }
+
+        .side{
+            background-color: rgb(138, 133, 133);
+            color: white;
+        }
+
+        .equal{
+            background-color: rgb(222, 97, 47);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="box" id="display">0</div>
+
+        <div class="button">
+
+            <div class="row">
+                <button class="top">C</button>
+                <button class="top">(</button>
+                <button class="top">)</button>
+                <button class="side">/</button>
+            </div>
+
+            <div class="row">
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button class="side">*</button>
+            </div>
+
+            <div class="row">
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button class="side">-</button>
+            </div>
+
+            <div class="row">
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button class="side">+</button>
+            </div>
+
+            <div class="row">
+                <button id="sign">DEL</button>
+                <button>0</button>
+                <button>.</button>
+                <button class="equal">=</button>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+let display = document.getElementById("display");
+let buttons = document.querySelectorAll("button");
+
+let currentInput = "";
+
+buttons.forEach(button => {
+    button.addEventListener("click", function() {
+
+        let value = this.innerText;
+
+        if(value === "C"){
+            currentInput = "";
+            display.innerText = "0";
+        }
+
+        else if(value === "="){
+            try{
+                currentInput = eval(currentInput).toString();
+                display.innerText = currentInput;
+            }catch{
+                display.innerText = "Error";
+                currentInput = "";
+            }
+        }
+
+        else if(value === "DEL"){
+            currentInput = currentInput.slice(0, -1); // Removes the last character
+            display.innerText = currentInput || "0";  // If empty, show "0"
+        }
+
+        else{
+            currentInput += value;
+            display.innerText = currentInput;
+        }
+
+    });
+});
+</script>
+
+</body>
+</html>
